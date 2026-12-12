@@ -1,0 +1,24 @@
+{
+  "name": "veida-es-image-prompt-kit",
+  "version": "1.0.0",
+  "description": "Compilador y validador de prompts en 4 capas en español, SKILL.md y banco de pruebas interactivo para Veida AI generador de imágenes IA (https://veida.ai/es).",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "bin": {
+    "veida-es-prompt": "./src/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "generador-imagenes-ia",
+    "editor-fotos-ia",
+    "prompt-engineering",
+    "agent-skill",
+    "skillsmp",
+    "mcp-server",
+    "veida-ai"
+  ],
+  "license": "MIT",
+  "homepage": "https://veida.ai/es"
+}

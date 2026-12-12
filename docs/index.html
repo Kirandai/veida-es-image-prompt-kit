@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Veida AI — Estudio Interactivo de Prompts en 4 Capas (Español)</title>
+  <meta name="description" content="Generador de imágenes IA gratis e ilimitado: entra con Google y crea imágenes y edita tus propias fotos con Veida AI Image v1, sin límite y sin tarjeta." />
+  <style>
+    :root { --bg:#0f1419; --card:#171d26; --border:#2b3544; --text:#eef2f7; --muted:#97a3b6; --accent:#60a5fa; --ok:#34d399; --warn:#fbbf24; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    main { max-width:960px; margin:0 auto; padding:28px 20px 64px; }
+    header { border-bottom:1px solid var(--border); padding-bottom:18px; margin-bottom:22px; }
+    h1 { margin:0 0 10px; font-size:1.8rem; }
+    h2 { margin:0 0 12px; font-size:1.18rem; }
+    p { margin:0 0 12px; color:var(--muted); }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:20px; }
+    @media (max-width:780px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px; }
+    label { display:block; font-size:0.86rem; font-weight:600; margin:10px 0 4px; }
+    textarea { width:100%; min-height:66px; background:#0f1419; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:9px 10px; font:inherit; font-size:0.92rem; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+    button { background:#222c3a; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:7px 12px; cursor:pointer; font-size:0.86rem; }
+    button:hover { border-color:var(--accent); }
+    pre { background:#0f1419; border:1px solid var(--border); border-radius:6px; padding:12px; white-space:pre-wrap; word-break:break-word; font-size:0.88rem; }
+    .badge { display:inline-block; padding:2px 8px; border-radius:99px; font-size:0.8rem; font-weight:600; background:#1d4ed833; color:var(--accent); }
+    .ok { background:#065f4633; color:var(--ok); }
+    .warn { background:#92400e33; color:var(--warn); }
+    ul { margin:8px 0 0; padding-left:18px; }
+    li { margin-bottom:6px; }
+    footer { margin-top:26px; padding-top:14px; border-top:1px solid var(--border); font-size:0.9rem; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Veida AI — Estudio Interactivo de Prompts en 4 Capas</h1>
+      <p>Generador de imágenes IA gratis e ilimitado: entra con Google y crea imágenes y edita tus propias fotos con Veida AI Image v1, sin límite y sin tarjeta. Compila y valida prompts estructurados en español para <a href="https://veida.ai/es">Veida AI generador de imágenes IA</a> directamente en tu navegador.</p>
+      <div class="row">
+        <a class="badge" href="https://veida.ai/es">Veida AI generador de imágenes IA</a>
+        <a class="badge" href="https://veida.ai/">Veida AI</a>
+        <a class="badge" href="https://veida.ai/es/image/free-ai-photo-editor">https://veida.ai/es/image/free-ai-photo-editor</a>
+        <a class="badge" href="https://veida.ai/es/pricing">https://veida.ai/es/pricing</a>
+        <a class="badge" href="https://veida.ai/api/mcp">https://veida.ai/api/mcp</a>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>1. Capas del prompt de edición</h2>
+        <div class="row">
+          <button type="button" data-p="retrato">Retrato profesional</button>
+          <button type="button" data-p="producto">Catálogo producto</button>
+          <button type="button" data-p="flash">Rescate de flash</button>
+        </div>
+        <label for="c1">Capa 1 — Invariantes (conservar rostro o etiqueta)</label>
+        <textarea id="c1">Mantener exactamente la misma persona, rasgos faciales, gafas, peinado y ángulo de la foto subida</textarea>
+        <label for="c2">Capa 2 — Escena y vestuario</label>
+        <textarea id="c2">Sustituir el fondo por un estudio arquitectónico luminoso en tonos piedra cálida y añadir una chaqueta azul marino estructurada</textarea>
+        <label for="c3">Capa 3 — Iluminación y óptica</label>
+        <textarea id="c3">Luz suave de ventana a 45 grados con ligera luz de recorte y óptica de retrato de 85 mm</textarea>
+        <label for="c4">Capa 4 — Calidad y límites</label>
+        <textarea id="c4">Textura natural de piel, bordes nítidos en cuello y cabello, manos correctas, sin texto ni artefactos</textarea>
+      </div>
+
+      <div class="card">
+        <h2>2. Resultado y validación <span id="badge" class="badge ok">100/100</span></h2>
+        <pre id="out"></pre>
+        <ul id="tips"></ul>
+        <h2 style="margin-top:18px;">3. Configuración MCP (Streamable HTTP)</h2>
+        <pre>{
+  "mcpServers": {
+    "veida-ai": {
+      "url": "https://veida.ai/api/mcp"
+    }
+  }
+}</pre>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Recursos oficiales en español y ecosistema abierto</h2>
+      <p>La primera imagen no requiere registro y, al entrar con Google en <a href="https://veida.ai/">Veida AI</a>, Veida AI Image v1 funciona sin contador diario ni tarjeta. Los planes Plus, Pro y Max amplían el acceso ilimitado al resto de modelos.</p>
+      <ul>
+        <li>Portal oficial: <a href="https://veida.ai/es">Veida AI generador de imágenes IA</a></li>
+        <li>Página principal: <a href="https://veida.ai/">Veida AI</a></li>
+        <li>Editor de fotos con IA: <a href="https://veida.ai/es/image/free-ai-photo-editor">https://veida.ai/es/image/free-ai-photo-editor</a></li>
+        <li>Tarifas en español: <a href="https://veida.ai/es/pricing">https://veida.ai/es/pricing</a></li>
+        <li>Endpoint MCP remoto: <a href="https://veida.ai/api/mcp">https://veida.ai/api/mcp</a></li>
+        <li>Guía en Synapse Open Science: <a href="https://www.synapse.org/Synapse:syn78997985/wiki/644518">https://www.synapse.org/Synapse:syn78997985/wiki/644518</a></li>
+        <li>Código fuente MIT y SKILL.md: <a href="https://github.com/Kirandai/veida-es-image-prompt-kit">https://github.com/Kirandai/veida-es-image-prompt-kit</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      Herramienta MIT 100% local en navegador, sin rastreo. Creada para <a href="https://veida.ai/es">Veida AI generador de imágenes IA</a> y <a href="https://veida.ai/">Veida AI</a>.
+    </footer>
+  </main>
+  <script>
+    const P = {
+      retrato: [
+        "Mantener exactamente la misma persona, rasgos faciales, gafas, peinado y ángulo de la foto subida",
+        "Sustituir el fondo por un estudio arquitectónico luminoso en tonos piedra cálida y añadir una chaqueta azul marino estructurada",
+        "Luz suave de ventana a 45 grados con ligera luz de recorte y óptica de retrato de 85 mm",
+        "Textura natural de piel, bordes nítidos en cuello y cabello, manos correctas, sin texto ni artefactos"
+      ],
+      producto: [
+        "Conservar exactamente la forma del frasco, proporciones y tipografía de la etiqueta original",
+        "Colocar el producto sobre un pedestal mate de piedra caliza con sombra vegetal suave y fondo crema limpio",
+        "Softbox superior equilibrado con brillo limpio en el vidrio y lente de 50 mm",
+        "Etiqueta completamente legible, sombra de contacto realista, sin texto inventado ni distorsiones"
+      ],
+      flash: [
+        "Conservar intactas a todas las personas, la ropa, las expresiones y la distribución de la habitación original",
+        "Eliminar los brillos duros del flash directo sobre la piel y la pared manteniendo el ambiente natural",
+        "Iluminación interior cálida y uniforme, recuperación suave de sombras y grano fotográfico sutil",
+        "Tonos de piel naturales, detalle conservado en sombras, sin efecto plástico"
+      ]
+    };
+    const cs = ["c1", "c2", "c3", "c4"].map((id) => document.getElementById(id));
+    const out = document.getElementById("out");
+    const tips = document.getElementById("tips");
+    const badge = document.getElementById("badge");
+    function render() {
+      const t = cs.map((e) => e.value.trim().replace(/\.+$/, "")).filter(Boolean).join(". ") + ".";
+      out.textContent = t;
+      let sc = 100;
+      const arr = [];
+      if (t.length < 40) { arr.push("Error: Prompt menor de 40 caracteres."); sc -= 35; }
+      if (!/(mantener|conservar|exactamente|mismo|misma|intact|original)/i.test(t)) { arr.push("Aviso: Declara invariantes de la foto original."); sc -= 20; }
+      if (!/(luz|iluminaci|softbox|ventana|sombra|flash|cálid|calid)/i.test(t)) { arr.push("Aviso: Añade dirección de luz o temperatura."); sc -= 20; }
+      if (!/(mm|lente|óptica|optica|textura|natural|nítid|nitid|sin texto|legible)/i.test(t)) { arr.push("Sugerencia: Añade lente (50 mm / 85 mm) o límites de calidad."); sc -= 10; }
+      sc = Math.max(0, sc);
+      badge.textContent = sc + "/100";
+      badge.className = "badge " + (sc >= 85 ? "ok" : "warn");
+      tips.innerHTML = arr.length ? arr.map((x) => "<li>" + x + "</li>").join("") : "<li>Prompt estructurado en 4 capas listo para probar.</li>";
+    }
+    document.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => {
+      P[b.getAttribute("data-p")].forEach((v, i) => { cs[i].value = v; });
+      render();
+    }));
+    cs.forEach((e) => e.addEventListener("input", render));
+    render();
+  </script>
+</body>
+</html>
